@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdmitWise AI - Admission Assistant</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f7ff;
+  color: #172554;
+}
+
+header {
+  background: #172554;
+  color: white;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+header h2 {
+  font-size: 24px;
+}
+
+header span {
+  color: #60a5fa;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px;
+  background: linear-gradient(135deg,#172554,#2563eb);
+  color: white;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 650px;
+  margin: auto;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 14px 25px;
+  background: #60a5fa;
+  color: #172554;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+section {
+  padding: 55px 7%;
+  text-align: center;
+}
+
+section h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 28px 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px #00000010;
+}
+
+.card h3 {
+  margin-bottom: 12px;
+  color: #2563eb;
+}
+
+.card p {
+  line-height: 1.6;
+  color: #475569;
+}
+
+.chatbox {
+  max-width: 600px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px #00000010;
+}
+
+#messages {
+  min-height: 100px;
+  max-height: 250px;
+  overflow-y: auto;
+  text-align: left;
+  margin-bottom: 15px;
+}
+
+.message {
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 9px;
+  background: #eff6ff;
+  line-height: 1.5;
+}
+
+.chat-input {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.chat-input button {
+  padding: 12px 18px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+footer {
+  background: #172554;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+@media(max-width:600px) {
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  nav a {
+    margin-left: 5px;
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>AdmitWise<span>AI</span></h2>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#assistant">AI Assistant</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>Your Smart Admission Assistant</h1>
+  <p>
+    Get admission guidance, explore opportunities
+    and make your educational journey easier
+    with AdmitWise AI.
+  </p>
+  <a href="#assistant" class="btn">Ask AI Assistant</a>
+</div>
+
+<section id="features">
+  <h2>Our Features</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>🎓 Admission Guidance</h3>
+      <p>Explore admission information and application guidance.</p>
+    </div>
+
+    <div class="card">
+      <h3>🤖 AI Assistance</h3>
+      <p>Get quick answers to common admission questions.</p>
+    </div>
+
+    <div class="card">
+      <h3>📚 Student Support</h3>
+      <p>Find helpful guidance for your educational journey.</p>
+    </div>
+  </div>
+</section>
+
+<section id="assistant">
+  <h2>Ask AdmitWise AI</h2>
+
+  <div class="chatbox">
+    <div id="messages">
+      <div class="message">
+        Hello! Welcome to AdmitWise AI.
+        How can I help you with admission today?
+      </div>
+    </div>
+
+    <div class="chat-input">
+      <input id="question"
+        type="text"
+        placeholder="Ask your admission question...">
+
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+  <p style="margin-top:15px;color:#64748b;font-size:13px">
+    Demo assistant: responses are predefined, not live AI.
+  </p>
+</section>
+
+<footer>
+  <p>© 2026 AdmitWise AI | SVC Buildathon 2026</p>
+  <p>Empowering Students Through Technology</p>
+</footer>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("question");
+  const messages = document.getElementById("messages");
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message";
+  userMessage.textContent = "You: " + question;
+  messages.appendChild(userMessage);
+
+  const q = question.toLowerCase();
+  let answer = "Thank you for your question! Please check the official college admission website for verified information.";
+
+  if (q.includes("admission")) {
+    answer = "You can explore admission requirements, eligibility and application procedures through the official institution website.";
+  } else if (q.includes("document")) {
+    answer = "Commonly required documents may include academic marksheets, certificates, photographs and identity proof. Requirements vary by institution.";
+  } else if (q.includes("eligibility")) {
+    answer = "Eligibility depends on the course and institution. Please check the official admission notification.";
+  } else if (q.includes("hello") || q.includes("hi")) {
+    answer = "Hello! Welcome to AdmitWise AI. How can I help you?";
+  }
+
+  const botMessage = document.createElement("div");
+  botMessage.className = "message";
+  botMessage.textContent = "AdmitWise AI: " + answer;
+  messages.appendChild(botMessage);
+
+  input.value = "";
+  messages.scrollTop = messages.scrollHeight;
+}
+
+document.getElementById("question")
+.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>
