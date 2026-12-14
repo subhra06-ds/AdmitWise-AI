@@ -172,6 +172,24 @@ footer {
     font-size: 13px;
   }
 }
+  
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.card-link .card {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.card-link:active .card {
+  transform: scale(0.98);
+}
+  
+  
 </style>
 </head>
 
@@ -196,27 +214,39 @@ footer {
   <a href="#assistant" class="btn">Ask AI Assistant</a>
 </div>
 
+
 <section id="features">
   <h2>Our Features</h2>
 
   <div class="cards">
-    <div class="card">
-      <h3>🎓 Admission Guidance</h3>
-      <p>Explore admission information and application guidance.</p>
-    </div>
 
-    <div class="card">
-      <h3>🤖 AI Assistance</h3>
-      <p>Get quick answers to common admission questions.</p>
-    </div>
+    <a href="#assistant" class="card-link">
+      <div class="card">
+        <h3>🎓 Admission Guidance</h3>
+        <p>Explore admission information and application guidance.</p>
+        <strong>Click to Explore →</strong>
+      </div>
+    </a>
 
-    <div class="card">
-      <h3>📚 Student Support</h3>
-      <p>Find helpful guidance for your educational journey.</p>
-    </div>
+    <a href="#assistant" class="card-link">
+      <div class="card">
+        <h3>🤖 AI Assistance</h3>
+        <p>Get quick answers to common admission questions.</p>
+        <strong>Ask AI →</strong>
+      </div>
+    </a>
+
+    <a href="#assistant" class="card-link">
+      <div class="card">
+        <h3>📚 Student Support</h3>
+        <p>Find helpful guidance for your educational journey.</p>
+        <strong>Get Support →</strong>
+      </div>
+    </a>
+
   </div>
 </section>
-
+  
 <section id="assistant">
   <h2>Ask AdmitWise AI</h2>
 
